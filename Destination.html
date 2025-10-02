@@ -1,0 +1,125 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Bon Voyage - Explore the World Through My Lens</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link href="https://fonts.googleapis.com/css2?family=Raleway:wght@300;400;600;700&display=swap" rel="stylesheet">
+
+  <style>
+    body {
+      font-family: 'Raleway', sans-serif;
+    }
+
+    .destination-card {
+      transition: transform 0.3s ease, box-shadow 0.3s ease;
+    }
+
+    .destination-card:hover {
+      transform: translateY(-10px);
+      box-shadow: 0 25px 50px rgba(0, 0, 0, 0.15);
+    }
+
+    .modal {
+      background-color: rgba(0, 0, 0, 0.7);
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Featured Destinations -->
+  <section id="destinations" class="py-20 bg-white">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="text-center mb-16">
+        <h2 class="text-3xl md:text-4xl font-bold text-gray-900 mb-4">Featured Destinations</h2>
+        <p class="text-xl text-gray-600">Discover the places that have shaped my travel story</p>
+      </div>
+      <div class="grid md:grid-cols-3 gap-8">
+        <!-- Paris -->
+        <div class="destination-card bg-white rounded-lg shadow-lg overflow-hidden">
+          <div class="h-56 overflow-hidden">
+            <img src="https://images.unsplash.com/photo-1502602898657-3e91760cbb34?ixlib=rb-4.0.3&auto=format&fit=crop&w=2070&q=80" alt="Paris Eiffel Tower" class="w-full h-full object-cover transition-transform duration-500 hover:scale-110" />
+          </div>
+          <div class="p-6">
+            <h3 class="text-2xl font-semibold mb-2">Paris, France</h3>
+            <p class="text-gray-600 mb-4">The City of Light, where romance meets history in every corner.</p>
+            <div class="flex justify-between items-center">
+              <span class="text-pink-600 font-semibold">€1,200</span>
+            <button onclick="openModal('Paris')" class="text-blue-600 hover:text-blue-800 transition-colors mb-2">Learn More →</button>
+            </div>
+          </div>
+        </div>
+
+        <!-- Tokyo -->
+        <div class="destination-card bg-white rounded-lg shadow-lg overflow-hidden">
+          <div class="h-56 overflow-hidden">
+            <img src="https://images.unsplash.com/photo-1540959733332-eab4deabeeaf?ixlib=rb-4.0.3&auto=format&fit=crop&w=2070&q=80" alt="Tokyo Skyscrapers" class="w-full h-full object-cover transition-transform duration-500 hover:scale-110" />
+          </div>
+          <div class="p-6">
+            <h3 class="text-2xl font-semibold mb-2">Tokyo, Japan</h3>
+            <p class="text-gray-600 mb-4">A blend of ancient traditions and futuristic innovation.</p>
+            <div class="flex justify-between items-center">
+              <span class="text-pink-600 font-semibold">¥150,000</span>
+              <button onclick="openModal('Tokyo')" class="text-blue-600 hover:text-blue-800 transition-colors mb-2">Learn More →</button>
+            </div>
+          </div>
+        </div>
+
+        <!-- Bali -->
+        <div class="destination-card bg-white rounded-lg shadow-lg overflow-hidden">
+          <div class="h-56 overflow-hidden">
+            <img src="https://images.unsplash.com/photo-1519046904884-53103b34b206?ixlib=rb-4.0.3&auto=format&fit=crop&w=2070&q=80" alt="Bali Beach" class="w-full h-full object-cover transition-transform duration-500 hover:scale-110" />
+          </div>
+          <div class="p-6">
+            <h3 class="text-2xl font-semibold mb-2">Bali, Indonesia</h3>
+            <p class="text-gray-600 mb-4">Tropical paradise with spiritual vibes and stunning sunsets.</p>
+            <div class="flex justify-between items-center">
+              <span class="text-pink-600 font-semibold">IDR 15M</span>
+               <button onclick="openModal('Bali')" class="text-blue-600 hover:text-blue-800 transition-colors mb-2">Learn More →</button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Modal -->
+  <div id="destinationModal" class="fixed inset-0 hidden items-center justify-center z-50 modal">
+    <div class="bg-white p-8 rounded-lg shadow-xl max-w-md w-full text-center relative">
+      <button onclick="closeModal()" class="absolute top-3 right-4 text-gray-500 hover:text-gray-700 text-xl">&times;</button>
+      <h2 id="modalTitle" class="text-2xl font-bold mb-4">Destination</h2>
+      <p id="modalContent" class="text-gray-700">More information about this destination will appear here.</p>
+    </div>
+  </div>
+
+  <!-- JavaScript -->
+  <script>
+    function openModal(destination) {
+      const modal = document.getElementById('destinationModal');
+      const title = document.getElementById('modalTitle');
+      const content = document.getElementById('modalContent');
+
+      title.textContent = destination;
+
+      let descriptions = {
+        "Paris": "Experience the charm of Paris with its iconic Eiffel Tower, cafés, and art.",
+        "Tokyo": "Tokyo is a thrilling mix of tradition and technology, culture and creativity.",
+        "Bali": "Bali offers rich culture, dynamic nightlife, and ancient temples amidst natural beauty."
+      };
+
+      content.textContent = descriptions[destination] || "More information coming soon.";
+
+      modal.classList.remove('hidden');
+      modal.classList.add('flex');
+    }
+
+    function closeModal() {
+      const modal = document.getElementById('destinationModal');
+      modal.classList.remove('flex');
+      modal.classList.add('hidden');
+    }
+  </script>
+
+</body>
+</html>

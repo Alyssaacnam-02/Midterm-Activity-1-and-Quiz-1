@@ -1,0 +1,105 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Bon Voyage - Explore the World Through My Lens</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Raleway:wght@300;400;600;700&display=swap" rel="stylesheet">
+ </head>
+ <style>
+        body {
+            font-family: 'Raleway', sans-serif;
+        }
+
+</style>
+         <!-- About Section -->
+    <section id="about" class="py-20 bg-gray-100">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="grid md:grid-cols-2 gap-12 items-center">
+                <div>
+                    <h2 class="text-3xl md:text-4xl font-bold text-gray-900 mb-6">About Us</h2>
+                    <p class="text-lg text-gray-600 mb-6">
+                        At Bon Voyage, we believe that travel is not just about checking places off a bucket list — it is about the stories you collect, the people you meet, and the perspectives you gain along the way.
+
+Whether you're a seasoned explorer or planning your very first trip, our mission is to inspire, guide, and equip you with everything you need to make your journey unforgettable. From hidden gems and cultural insights to practical tips and curated itineraries, we’re here to help you travel smarter, deeper, and more meaningfully.
+
+We are passionate about connecting people with the world around them — responsibly and authentically. Our content is created by travelers, for travelers, with a shared love for adventure, discovery, and all the magical moments that come with exploring new places.
+
+Let the journey begin.   </p>
+                    <p class="text-lg text-gray-600 mb-8">
+                        From the bustling streets of Tokyo to the serene beaches of Bali, every trip has taught me something new about culture, people, and myself. Join me on this adventure!
+                    </p>
+                    <div class="flex flex-wrap gap-4 mb-6">
+                        <div class="bg-pink-100 px-4 py-2 rounded-full">
+                            <span class="text-pink-600 font-semibold">📍Countries Visited</span>
+                        </div>
+                        <div class="bg-pink-100 px-4 py-2 rounded-full">
+                            <span class="text-pink-600 font-semibold">✈️ Cities</span>
+                        </div>
+                        <div class="bg-pink-100 px-4 py-2 rounded-full">
+                            <span class="text-pink-600 font-semibold">📸 Photos</span>
+                        </div>
+                    </div>
+                    <a href="#contact" class="bg-pink-600 text-white px-8 py-3 rounded-full font-semibold hover:bg-pink-700 transition-colors inline-block">
+                        Learn More About My Journey
+                    </a>
+                </div>
+                <div class="relative">
+                   <!-- Image Carousel -->
+<div class="relative w-full h-96 overflow-hidden rounded-lg shadow-lg">
+    <div id="carousel-images" class="w-full h-full relative">
+        <img src="https://images.pexels.com/photos/2587004/pexels-photo-2587004.jpeg" alt="Bali" class="carousel-img absolute inset-0 w-full h-full object-cover opacity-100 transition-opacity duration-700">
+        <img src="https://images.pexels.com/photos/1850619/pexels-photo-1850619.jpeg" alt="Paris" class="carousel-img absolute inset-0 w-full h-full object-cover opacity-0 transition-opacity duration-700">
+        <img src="https://images.pexels.com/photos/2506923/pexels-photo-2506923.jpeg"alt="Japan"class="carousel-img absolute inset-0 w-full h-full object-cover opacity-0 transition-opacity duration-700">
+    </div>
+
+    <!-- Controls -->
+    <button onclick="prevSlide()" class="absolute top-1/2 left-4 transform -translate-y-1/2 bg-white text-gray-700 px-3 py-2 rounded-full shadow hover:bg-pink-100 transition">
+        ‹
+    </button>
+    <button onclick="nextSlide()" class="absolute top-1/2 right-4 transform -translate-y-1/2 bg-white text-gray-700 px-3 py-2 rounded-full shadow hover:bg-pink-100 transition">
+        ›
+    </button>
+</div>
+
+                </div>
+            </div>
+        </div>
+    </section>
+    <script>
+    let currentSlide = 0;
+
+    function showSlide(index) {
+        const slides = document.querySelectorAll('.carousel-img');
+        if (index >= slides.length) currentSlide = 0;
+        if (index < 0) currentSlide = slides.length - 1;
+
+        slides.forEach((slide, i) => {
+            slide.style.opacity = i === currentSlide ? '1' : '0';
+        });
+    }
+
+    function nextSlide() {
+        currentSlide++;
+        showSlide(currentSlide);
+    }
+
+    function prevSlide() {
+        currentSlide--;
+        showSlide(currentSlide);
+    }
+
+    // Optional: Auto-slide every 5 seconds
+    setInterval(() => {
+        nextSlide();
+    }, 5000);
+
+    // Show the first slide on load
+    document.addEventListener('DOMContentLoaded', () => {
+        showSlide(currentSlide);
+    });
+</script>
+
+</body>
+</html>
